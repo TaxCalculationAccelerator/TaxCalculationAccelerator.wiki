@@ -30,6 +30,8 @@ The MVP doesn’t support multiple taxes applied to the same product. (i.e. GST+
 
 1.2 Go to Mapping “QuoteEntitiesMapping“ to check if SalesTransactionItemTax is mapped with object QuoteItemTaxItem, if not, map to object first per below
 
+![Context Definition Mapping](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b250af2be20b9d39f51952c302bd601583d9b9a3/screenshots/contextdefinitionmapping.png)
+
 1.3 Map the attribute to fields per below
 
 | Attribute Name under node “SalesTransactionItemTax” | Fields Name on Object “QuoteItemTaxItem”|
