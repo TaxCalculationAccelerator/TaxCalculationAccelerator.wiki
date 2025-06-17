@@ -1,14 +1,10 @@
-Background 
+# Background 
 Revenue Cloud hasn’t provided OOTB function to calculate tax without integrating with a 3rd party tax engine.
 
-Introduction
+# Introduction
 Tax Calculator is a tool that automatically calculates tax based on the configured shipping or billing address on quotes, orders, or invoices without the need for any third-party integration. 
 
- 
-
 This solution eliminates dependency on 3rd party tax engine and it uses your own configurable tax rates to apply tax based on geographic criteria.
-
- 
 
 It suits the country with simple tax scheme. For example: goods and service tax in Australia 10%, New Zealand 15%, Singapore 8% etc
 
@@ -16,7 +12,7 @@ Note:
 
 The MVP doesn’t support multiple taxes applied to the same product. (i.e. GST+ stamp duty, CGST+ SGST/UTGST)
 
-Key Benefits
+# Key Benefits
 💡 No External Integration Required – Fewer points of failure, and no third-party costs or maintenance.
 
 🔒 Greater Control & Configuration - Configure and manage tax rates within your own system. Allows for quick updates if tax rates change with future date, without relying on external systems.
