@@ -110,7 +110,7 @@ Have a custom metadata with name ‘'Configure Address for Tax Calculation’' t
 * Country or country code matches the country from Quote, Order or Invoice.
 
 2. Find the matched tax rate per below sequence 
-| Logic Sequence | Using Exact Match for below fields | Logic |
+| Tax Treatment Scenario| Tax Rate with Tax Code | Tax Rate without Tax Code |
 | --- | --- | --- |
 | Tax Treatment with Tax Code | only logic 1, logic 2 and logic 5 applicable | No Match Result |
 | Tax Treatment without Tax Code | No Match Result | only logic 3, logic 4 and logic 5 applicable |
