@@ -109,14 +109,12 @@ Have a custom metadata with name ‘'Configure Address for Tax Calculation’' t
 * The expiration date is today or later, or the expiration date is blank,
 * Country or country code matches the country from Quote, Order or Invoice.
 
-2. Find the matched tax rate per below sequence 
-| Tax Treatment Scenario| Tax Rate with Tax Code | Tax Rate without Tax Code |
+2. Find the matched tax rate per below sequence
+ | Tax Treatment Scenario| Tax Rate with Tax Code | Tax Rate without Tax Code |
 | --- | --- | --- |
 | Tax Treatment with Tax Code | only logic 1, logic 2 and logic 5 applicable | No Match Result |
 | Tax Treatment without Tax Code | No Match Result | only logic 3, logic 4 and logic 5 applicable |
-| Tax Treatment with Tax Code | only logic 1, logic 2 and logic 5 applicable | No Match Result |
-| Tax Treatment without Tax Code | No Match Result | only logic 3, logic 4 and logic 5 applicable |
-| Tax Treatment without Tax Code | No Match Result | only logic 3, logic 4 and logic 5 applicable |
+
 
 TaxCode,State,Expiration Date and Start Date can be blank on Tax Rate, here is the matrix for an additional logic to find the tax rate
 | Tax Treatment Scenario| Tax Rate with Tax Code | Tax Rate without Tax Code |
