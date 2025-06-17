@@ -44,5 +44,93 @@ The MVP doesn’t support multiple taxes applied to the same product. (i.e. GST+
 | SalesTranxItemTaxRate | Rate |
 | SalesTranxItemTaxDescription | Description |
  
+## 2. Set up tax engine
+2.1 Create a mock named credential per below
+![Name Credential1](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b250af2be20b9d39f51952c302bd601583d9b9a3/screenshots/namecredential1.png)
 
+![Name Credential2](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b250af2be20b9d39f51952c302bd601583d9b9a3/screenshots/namecredential2.png)
 
+2.2 Create a legal entity record
+
+Here is the sample
+![Legal Entity](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b250af2be20b9d39f51952c302bd601583d9b9a3/screenshots/legalentity.png)
+
+2.3 Create a tax engine provider record per below details
+![Tax Engine Provider](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b250af2be20b9d39f51952c302bd601583d9b9a3/screenshots/taxengineprovider.png)
+
+2.4 Create a tax engine record per below details
+![Tax Engine](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/main/screenshots/taxengine.png)
+
+2.5 Create a tax policy per below details
+![Tax Policy Creation](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b250af2be20b9d39f51952c302bd601583d9b9a3/screenshots/taxpolicy.png)
+
+2.6 Create a tax treatment per below details
+![Tax Treatment](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b250af2be20b9d39f51952c302bd601583d9b9a3/screenshots/taxtreatment.png)
+
+2.7 Update Tax Policy
+Update default tax treatment and update status to active
+![Activate Tax Policy](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/a155f22a498657cc9c1780db4fd9f78aa902ddaf/screenshots/activatetaxpolicy.png)
+
+# Data Model
+note: * custom object and custom fields
+![Data Model](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b12e54ec93383f3aca96a9c1f8ed29050124554e/screenshots/datamodel1.jpeg)
+
+# New Fields
+| Object Name | Field Name | Field API Name | Data Type | Help Text | Comments |
+| --- | --- | --- | --- | --- | --- |
+|Tax Rate | Name | Name | Text (80) | Unique name for the Tax Rate entry. |  
+|Tax Rate | Tax Rate | Tax_Rate__c | Percent(5,2) | The percentage rate for tax application. |  
+|Tax Rate | Tax Code | Tax_Code__c | Text | Code used for identifying the type of tax. |  
+|Tax Rate | Country | Country__c | Picklist | The country where the tax rate applies. | create a new Picklist Value Sets for country
+|Tax Rate | State | State__c | Picklist | The state where the tax rate applies (if applicable). | create a new Picklist Value Sets for state with below valuesNSW, ACT, NSW, NT,QLD, SA,TAS,VIC,WAmake it depends on country Australia | 
+|Tax Rate | Expiration Date | Expiration_Date__c | Date | The date when the tax rate expires. |  
+|Tax Rate | Start Date | Start_Date__c | Date | The date when the tax rate becomes effective. |  
+
+# Page Layout
+Page layout name: Tax Rate Page Layout
+
+# Tab
+Tab name: Tax Rate
+
+# Permission Set
+| Name | Type | Note |
+| --- | --- | --- |
+| Tax Calculation Admin User | Permission Set | New | Grants full access to tax calculation functionality.Object:  Tax RateField Level Security (FLS): Read/Edit for new fields on Tax Rate |
+| Tax Calculation Standard User | Permission Set | New | Grants limited access to tax calculation.Object: Tax RateField Level Security (FLS): Read Only for new fields on Tax Rate |
+
+# Configuration
+Have a custom metadata with name ‘'Configure Address for Tax Calculation’' to allow configure calculate tax based on different address
+| Field Name | Data Type | Note |
+| --- | --- | --- |
+| Tax Address | Picklist (Default to Billing Address)Shipping AddressBilling Address | If billing address is selected, thentax calculation for quote will be based on billing address on quotetax calculation for order will be based on billing address on ordertax calculation for invoice will be based on billing address on invoice linesimilar logic for shipping address
+
+# Automation on Quote & Order
+## * Find the corresponding Tax Rate
+![Process](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b12e54ec93383f3aca96a9c1f8ed29050124554e/screenshots/process.jpeg)
+
+1. Retrieve the tax rate where:
+* The start date is today or earlier, or the start date is blank (no value),
+* The expiration date is today or later, or the expiration date is blank,
+* Country or country code matches the country from Quote, Order or Invoice.
+
+2. Find the matched tax rate per below sequence 
+| Logic Sequence | Using Exact Match for below fields | Logic |
+| --- | --- | --- |
+| 1 | Tax Code, Country/CountryCode, State/StateCode | IF Tax Code is not blank, THEN Find exact match for the combination, ELSE IF there is more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (2)|
+| 2 | Country/CountryCode and Tax Code | IF Tax Code is not blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (3)|
+| 3 | Country/CountryCode and State/StateCode | IF Tax Code is blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (4)|
+| 4 | Country/CountryCode | IF Tax Code is blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (5)|
+| 5 | 0% |  
+
+TaxCode,State,Expiration Date and Start Date can be blank on Tax Rate, here is the matrix for an additional logic to find the tax rate
+| Tax Treatment Scenario| Tax Rate with Tax Code | Tax Rate without Tax Code|
+| --- | --- | --- |
+| Tax Treatment with Tax Code | only logic 1, logic 2 and logic 5 applicable | No Match Result |
+| Tax Treatment without Tax Code | No Match Result | only logic 3, logic 4 and logic 5 applicable |
+
+| Quote/Order Scenario| Tax Rate with State | Tax Rate without State|
+| --- | --- | --- |
+| Quote Line Item/Order Product with State | State - Exact Matchonly logic 1, logic 3 and logic 5 applicable | Ignore Stateonly logic 2, logic 4 and logic 5 applicable |
+| Quote Line Item/Order Product without State | State - Exact Matchonly logic 5 applicable | Ignore Stateonly logic 2, logic 4 and logic 5 applicable |
+
+Note: Address is based on the metadata configuration
