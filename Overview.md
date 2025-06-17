@@ -75,12 +75,14 @@ Update default tax treatment and update status to active
 | Object Name | Field Name | Field API Name | Data Type | Help Text | Comments |
 | --- | --- | --- | --- | --- | --- |
 |Tax Rate | Name | Name | Text (80) | Unique name for the Tax Rate entry. |  
-|Tax Rate | Tax Rate | Tax_Rate__c | Percent(5,2) | The percentage rate for tax application. |  
-|Tax Rate | Tax Code | Tax_Code__c | Text | Code used for identifying the type of tax. |  
-|Tax Rate | Country | Country__c | Picklist | The country where the tax rate applies. | create a new Picklist Value Sets for country
-|Tax Rate | State | State__c | Picklist | The state where the tax rate applies (if applicable). | create a new Picklist Value Sets for state with below valuesNSW, ACT, NSW, NT,QLD, SA,TAS,VIC,WAmake it depends on country Australia | 
-|Tax Rate | Expiration Date | Expiration_Date__c | Date | The date when the tax rate expires. |  
-|Tax Rate | Start Date | Start_Date__c | Date | The date when the tax rate becomes effective. |  
+|Tax Rate | Tax Rate | cwxt__Tax_Rate__c | Percent(5,2) | The percentage rate for tax application. |  
+|Tax Rate | Tax Code | cwxt__Tax_Code__c | Text | Code used for identifying the type of tax. |  
+|Tax Rate | Country | cwxt__Country__c | Picklist | The country where the tax rate applies. | a Picklist Value Sets for country |
+|Tax Rate | Country Code | cwxt__Country_Code__c| Picklist | The country code where the tax rate applies. | a new Picklist Value Sets for country Code |
+|Tax Rate | State | cwxt__State__c | Picklist | The state where the tax rate applies (if applicable). | a Picklist Value Sets for all the states with dependency on country | 
+|Tax Rate | State Code | cwxt__State_Code__c| Picklist | The state code where the tax rate applies (if applicable). | a Picklist Value Sets for state code | 
+|Tax Rate | Expiration Date | cwxt__Expiration_Date__c | Date | The date when the tax rate expires. |  
+|Tax Rate | Start Date | cwxt__Start_Date__c | Date | The date when the tax rate becomes effective. |  
 
 # Page Layout
 Page layout name: Tax Rate Page Layout
