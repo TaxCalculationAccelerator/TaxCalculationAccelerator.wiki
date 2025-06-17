@@ -134,3 +134,12 @@ TaxCode,State,Expiration Date and Start Date can be blank on Tax Rate, here is t
 | Quote Line Item/Order Product without State | State - Exact Matchonly logic 5 applicable | Ignore Stateonly logic 2, logic 4 and logic 5 applicable |
 
 Note: Address is based on the metadata configuration
+
+# Automation on Tax Rate
+* Auto populate country code and state code based on the selected country and state
+
+During tax rate creation or update, when country and state are updated, then update country code and state code. This is to support for the environment where address lookup feature on quote or or order is enabled or disabled. 
+
+* Validation
+* > Country is required
+* > Expiration Date cannot be earlier than Start Date
