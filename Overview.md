@@ -93,8 +93,8 @@ Tab name: Tax Rate
 # Permission Set
 | Name | Type | Note |
 | --- | --- | --- |
-| Tax Calculation Admin User | Permission Set | Grants full access to tax calculation functionality.Object:  Tax RateField Level Security (FLS): Read/Edit for new fields on Tax Rate |
-| Tax Calculation Standard User | Permission Set | Grants limited access to tax calculation.Object: Tax RateField Level Security (FLS): Read Only for new fields on Tax Rate |
+| Tax Calculation Admin User | Permission Set | Grants full access to tax calculation functionality. Object:  Tax Rate, Field Level Security (FLS): Read/Edit for new fields on Tax Rate, Apex Classes: access to relevant apex classes |
+| Tax Calculation Standard User | Permission Set | Grants limited access to tax calculation. Object: Tax Rate, Field Level Security (FLS): Read Only for new fields on Tax Rate, Apex Classes: access to relevant apex classes |
 
 # Configuration
 Have a custom metadata with name ‘'Configure Address for Tax Calculation’' to allow configure calculate tax based on different address
