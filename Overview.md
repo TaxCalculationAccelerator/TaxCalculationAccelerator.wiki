@@ -71,11 +71,7 @@ Here is the sample
 Update default tax treatment and update status to active
 ![Activate Tax Policy](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/a155f22a498657cc9c1780db4fd9f78aa902ddaf/screenshots/activatetaxpolicy.png)
 
-# Data Model
-note: * custom object and custom fields
-![Data Model](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b12e54ec93383f3aca96a9c1f8ed29050124554e/screenshots/datamodel1.jpeg)
-
-# New Fields
+# New Object and Fields
 | Object Name | Field Name | Field API Name | Data Type | Help Text | Comments |
 | --- | --- | --- | --- | --- | --- |
 |Tax Rate | Name | Name | Text (80) | Unique name for the Tax Rate entry. |  
