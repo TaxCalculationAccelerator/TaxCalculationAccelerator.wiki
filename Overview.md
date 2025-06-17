@@ -141,5 +141,5 @@ Note: Address is based on the metadata configuration
 During tax rate creation or update, when country and state are updated, then update country code and state code. This is to support for the environment where address lookup feature on quote or or order is enabled or disabled. 
 
 * Validation
-* > Country is required
-* > Expiration Date cannot be earlier than Start Date
+  *Country is required
+  *Expiration Date cannot be earlier than Start Date
