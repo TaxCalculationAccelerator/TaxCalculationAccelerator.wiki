@@ -112,11 +112,11 @@ Have a custom metadata with name ‘'Configure Address for Tax Calculation’' t
 2. Find the matched tax rate per below sequence 
 | Logic Sequence | Using Exact Match for below fields | Logic |
 | --- | --- | --- |
-| 1 | Tax Code, Country/CountryCode, State/StateCode | IF Tax Code is not blank |
-| 2 | Country/CountryCode and Tax Code | IF Tax Code is not blank |
-| 3 | Country/CountryCode and State/StateCode | IF Tax Code is blank |
-| 4 | Country/CountryCode | IF Tax Code is blank |
-| 5 | 0% | Default logic  |
+| Tax Treatment with Tax Code | only logic 1, logic 2 and logic 5 applicable | No Match Result |
+| Tax Treatment without Tax Code | No Match Result | only logic 3, logic 4 and logic 5 applicable |
+| Tax Treatment with Tax Code | only logic 1, logic 2 and logic 5 applicable | No Match Result |
+| Tax Treatment without Tax Code | No Match Result | only logic 3, logic 4 and logic 5 applicable |
+| Tax Treatment without Tax Code | No Match Result | only logic 3, logic 4 and logic 5 applicable |
 
 TaxCode,State,Expiration Date and Start Date can be blank on Tax Rate, here is the matrix for an additional logic to find the tax rate
 | Tax Treatment Scenario| Tax Rate with Tax Code | Tax Rate without Tax Code |
