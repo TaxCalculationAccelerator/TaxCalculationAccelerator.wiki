@@ -22,3 +22,30 @@ The MVP doesn’t support multiple taxes applied to the same product. (i.e. GST+
 ⚙️ Flexible Matching – Match address with tax rate using country/country code, state/state code,Tax Code to support difference combinations of these fields
 
 🚀 Seamless Workflow Integration – Embed directly into your existing quote-to-cash process without disrupting user experience in Revenue Cloud.
+
+
+# Post Deployment
+## 1. Setup context definition
+1.1 Check extended context definition for Sales Transaction
+
+1.2 Go to Mapping “QuoteEntitiesMapping“ to check if SalesTransactionItemTax is mapped with object QuoteItemTaxItem, if not, map to object first per below
+
+1.3 Map the attribute to fields per below
+<html>
+<body>
+<!--StartFragment-->
+Attribute Name under node “SalesTransactionItemTax” | Fields Name on Object “QuoteItemTaxItem”
+-- | --
+SalesTransactionItemTaxParent | OrderItemId
+SalesTransactionItemTaxName | Name
+SalesTranxItemTaxType | Type
+TaxEffectiveDate | TaxEffectiveDate
+SalesTranxItemTaxAmount | Amount
+SalesTranxItemTaxRate | Rate
+SalesTranxItemTaxDescription | Description
+
+<!--EndFragment-->
+</body>
+</html>
+
+
