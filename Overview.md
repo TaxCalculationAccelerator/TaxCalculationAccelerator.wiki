@@ -36,7 +36,7 @@ The MVP doesn’t support multiple taxes applied to the same product. (i.e. GST+
 
 | Attribute Name under node “SalesTransactionItemTax” | Fields Name on Object “QuoteItemTaxItem”|
 | --- | --- |
-| SalesTransactionItemTaxParent | OrderItemId |
+| SalesTransactionItemTaxParent | QuoteteLineItemId |
 | SalesTransactionItemTaxName | Name |
 | SalesTranxItemTaxType | Type |
 | TaxEffectiveDate | TaxEffectiveDate |
