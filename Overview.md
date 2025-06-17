@@ -105,6 +105,7 @@ Have a custom metadata with name ‘'Configure Address for Tax Calculation’' t
 ![Process](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b12e54ec93383f3aca96a9c1f8ed29050124554e/screenshots/process.jpeg)
 
 1. Retrieve the tax rate where:
+
 * The start date is today or earlier, or the start date is blank (no value),
 * The expiration date is today or later, or the expiration date is blank,
 * Country or country code matches the country from Quote, Order or Invoice.
@@ -118,11 +119,6 @@ Have a custom metadata with name ‘'Configure Address for Tax Calculation’' t
 | 3 | Country/CountryCode and State/StateCode | IF Tax Code is blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (4) |
 | 4 | Country/CountryCode | IF Tax Code is blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (5) |
 | 5 | 0% |  default to 0% |
-
-<!--EndFragment-->
-</body>
-</html>
-
 
 TaxCode,State,Expiration Date and Start Date can be blank on Tax Rate, here is the matrix for an additional logic to find the tax rate
 | Tax Treatment Scenario| Tax Rate with Tax Code | Tax Rate without Tax Code |
