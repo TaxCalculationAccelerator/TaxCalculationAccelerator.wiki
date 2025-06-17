@@ -61,7 +61,7 @@ If you can't find 'MockTaxAdapter' apex class in the apex adapter lookup field, 
 1. run query SELECT Id FROM TaxEngineProvider 
 2. click the record id which will redirect you to the classic view
 3. update apex adapter field per the sequence marked on the below screenshot
-![Tax Enginer Provider Apex Adapter](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/33929a030b6dcc2b8d58d44c14097a0357cc4c72/screenshots/taxenginerproviderapexadapter.png)
+![Tax Enginer Provider Apex Adapter](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/53f053cff99ff25aafbfdea21c400ab2dfe430b1/screenshots/taxengineproviderapexadapter1.png)
 
 2.4 Create a tax engine record per below details
 ![Tax Engine](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/main/screenshots/taxengine.png)
