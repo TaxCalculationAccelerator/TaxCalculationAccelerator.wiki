@@ -116,7 +116,7 @@ Have a custom metadata with name ‘'Configure Address for Tax Calculation’' t
 | 2 | Country/CountryCode and Tax Code | IF Tax Code is not blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (3) |
 | 3 | Country/CountryCode and State/StateCode | IF Tax Code is blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (4) |
 | 4 | Country/CountryCode | IF Tax Code is blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (5) |
-| 5 | 0% |   |
+| 5 | 0% | default logic |
 
 TaxCode,State,Expiration Date and Start Date can be blank on Tax Rate, here is the matrix for an additional logic to find the tax rate
 | Tax Treatment Scenario| Tax Rate with Tax Code | Tax Rate without Tax Code|
