@@ -95,14 +95,14 @@ Tab name: Tax Rate
 # Permission Set
 | Name | Type | Note |
 | --- | --- | --- |
-| Tax Calculation Admin User | Permission Set | New | Grants full access to tax calculation functionality.Object:  Tax RateField Level Security (FLS): Read/Edit for new fields on Tax Rate |
-| Tax Calculation Standard User | Permission Set | New | Grants limited access to tax calculation.Object: Tax RateField Level Security (FLS): Read Only for new fields on Tax Rate |
+| Tax Calculation Admin User | Permission Set | Grants full access to tax calculation functionality.Object:  Tax RateField Level Security (FLS): Read/Edit for new fields on Tax Rate |
+| Tax Calculation Standard User | Permission Set | Grants limited access to tax calculation.Object: Tax RateField Level Security (FLS): Read Only for new fields on Tax Rate |
 
 # Configuration
 Have a custom metadata with name ‘'Configure Address for Tax Calculation’' to allow configure calculate tax based on different address
 | Field Name | Data Type | Note |
 | --- | --- | --- |
-| Tax Address | Picklist (Default to Billing Address)Shipping AddressBilling Address | If billing address is selected, thentax calculation for quote will be based on billing address on quotetax calculation for order will be based on billing address on ordertax calculation for invoice will be based on billing address on invoice linesimilar logic for shipping address
+| Tax Address | Picklist (Default to Billing Address)Shipping Address Billing Address | If billing address is selected, then tax calculation for quote will be based on billing address on quote tax calculation for order will be based on billing address on order tax calculation for invoice will be based on billing address on invoice line similar logic for shipping address
 
 # Automation on Quote & Order
 ## * Find the corresponding Tax Rate
@@ -130,8 +130,8 @@ TaxCode,State,Expiration Date and Start Date can be blank on Tax Rate, here is t
 
 | Quote/Order Scenario| Tax Rate with State | Tax Rate without State|
 | --- | --- | --- |
-| Quote Line Item/Order Product with State | State - Exact Matchonly logic 1, logic 3 and logic 5 applicable | Ignore Stateonly logic 2, logic 4 and logic 5 applicable |
-| Quote Line Item/Order Product without State | State - Exact Matchonly logic 5 applicable | Ignore Stateonly logic 2, logic 4 and logic 5 applicable |
+| Quote Line Item/Order Product with State | State - Exact Match only logic 1, logic 3 and logic 5 applicable | Ignore State only logic 2, logic 4 and logic 5 applicable |
+| Quote Line Item/Order Product without State | State - Exact Match only logic 5 applicable | Ignore State only logic 2, logic 4 and logic 5 applicable |
 
 Note: Address is based on the metadata configuration
 
