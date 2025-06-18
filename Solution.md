@@ -1,0 +1,72 @@
+## New Object and Fields
+| Object Name | Field Name | Field API Name | Data Type | Help Text | Comments |
+| --- | --- | --- | --- | --- | --- |
+|Tax Rate | Name | Name | Text (80) | Unique name for the Tax Rate entry. |  
+|Tax Rate | Tax Rate | cwxt__Tax_Rate__c | Percent(5,2) | The percentage rate for tax application. |  
+|Tax Rate | Tax Code | cwxt__Tax_Code__c | Text | Code used for identifying the type of tax. |  
+|Tax Rate | Country | cwxt__Country__c | Picklist | The country where the tax rate applies. | a Picklist Value Sets for country |
+|Tax Rate | Country Code | cwxt__Country_Code__c| Picklist | The country code where the tax rate applies. | a new Picklist Value Sets for country Code |
+|Tax Rate | State | cwxt__State__c | Picklist | The state where the tax rate applies (if applicable). | a Picklist Value Sets for all the states with dependency on country | 
+|Tax Rate | State Code | cwxt__State_Code__c| Picklist | The state code where the tax rate applies (if applicable). | a Picklist Value Sets for state code | 
+|Tax Rate | Expiration Date | cwxt__Expiration_Date__c | Date | The date when the tax rate expires. |  
+|Tax Rate | Start Date | cwxt__Start_Date__c | Date | The date when the tax rate becomes effective. |  
+
+## Page Layout
+Page layout name: Tax Rate Page Layout
+
+## Tab
+Tab name: Tax Rate
+
+## Permission Set
+| Name | Type | Note |
+| --- | --- | --- |
+| Tax Calculation Admin User | Permission Set | Grants full access to tax calculation functionality. Object:  Tax Rate, Field Level Security (FLS): Read/Edit for new fields on Tax Rate, Apex Classes: access to relevant apex classes |
+| Tax Calculation Standard User | Permission Set | Grants limited access to tax calculation. Object: Tax Rate, Field Level Security (FLS): Read Only for new fields on Tax Rate, Apex Classes: access to relevant apex classes |
+
+## Configuration
+Have a custom metadata with name ‘'Configure Address for Tax Calculation’' to allow configure calculate tax based on different address
+| Field Name | Data Type | Note |
+| --- | --- | --- |
+| Tax Address | Picklist (Default to Billing Address)Shipping Address Billing Address | If billing address is selected, then tax calculation for quote will be based on billing address on quote tax calculation for order will be based on billing address on order tax calculation for invoice will be based on billing address on invoice line similar logic for shipping address
+
+## Automation on Quote & Order
+###  * Find the corresponding Tax Rate
+![Process](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b12e54ec93383f3aca96a9c1f8ed29050124554e/screenshots/process.jpeg)
+
+1. Retrieve the tax rate where:
+
+* The start date is today or earlier, or the start date is blank (no value),
+* The expiration date is today or later, or the expiration date is blank,
+* Country or country code matches the country from Quote, Order or Invoice.
+
+2. Find the matched tax rate per below sequence
+                  
+| Logic Sequence | Using Exact Match for below fields | Logic |
+| -- | -- | -- |
+| 1 | Tax Code, Country/CountryCode, State/StateCode | IF Tax Code is not blank, THEN Find exact match for the combination, ELSE IF there is more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (2) |
+| 2 | Country/CountryCode and Tax Code | IF Tax Code is not blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (3) |
+| 3 | Country/CountryCode and State/StateCode | IF Tax Code is blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (4) |
+| 4 | Country/CountryCode | IF Tax Code is blank, THEN Find exact match for the combination, ELSE IF more than 1 result, THEN use latest modified one ELSE IF no result is found, THEN move to next logic (5) |
+| 5 | 0% |  default to 0% |
+
+TaxCode,State,Expiration Date and Start Date can be blank on Tax Rate, here is the matrix for an additional logic to find the tax rate
+| Tax Treatment Scenario| Tax Rate with Tax Code | Tax Rate without Tax Code |
+| --- | --- | --- |
+| Tax Treatment with Tax Code | only logic 1, logic 2 and logic 5 applicable | No Match Result |
+| Tax Treatment without Tax Code | No Match Result | only logic 3, logic 4 and logic 5 applicable |
+
+| Quote/Order Scenario| Tax Rate with State | Tax Rate without State|
+| --- | --- | --- |
+| Quote Line Item/Order Product with State | State - Exact Match only logic 1, logic 3 and logic 5 applicable | Ignore State only logic 2, logic 4 and logic 5 applicable |
+| Quote Line Item/Order Product without State | State - Exact Match only logic 5 applicable | Ignore State only logic 2, logic 4 and logic 5 applicable |
+
+Note: Address is based on the metadata configuration
+
+### Automation on Tax Rate
+* Auto populate country code and state code based on the selected country and state
+
+During tax rate creation or update, when country and state are updated, then update country code and state code. This is to support for the environment where address lookup feature on quote or or order is enabled or disabled. 
+
+* Validation
+  *Country is required
+  *Expiration Date cannot be earlier than Start Date
