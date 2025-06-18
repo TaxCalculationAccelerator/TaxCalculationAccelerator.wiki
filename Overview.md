@@ -82,7 +82,8 @@ If any user without system admin profile needs to change value of Tax Address fi
 
 **Note**: This system permission will allow to modify all the fields in custom metadata created via managed package with 'Any user with the Customize Application permission’ enabled
 
-# New Object and Fields
+# Solution
+## New Object and Fields
 | Object Name | Field Name | Field API Name | Data Type | Help Text | Comments |
 | --- | --- | --- | --- | --- | --- |
 |Tax Rate | Name | Name | Text (80) | Unique name for the Tax Rate entry. |  
@@ -95,26 +96,26 @@ If any user without system admin profile needs to change value of Tax Address fi
 |Tax Rate | Expiration Date | cwxt__Expiration_Date__c | Date | The date when the tax rate expires. |  
 |Tax Rate | Start Date | cwxt__Start_Date__c | Date | The date when the tax rate becomes effective. |  
 
-# Page Layout
+## Page Layout
 Page layout name: Tax Rate Page Layout
 
-# Tab
+## Tab
 Tab name: Tax Rate
 
-# Permission Set
+## Permission Set
 | Name | Type | Note |
 | --- | --- | --- |
 | Tax Calculation Admin User | Permission Set | Grants full access to tax calculation functionality. Object:  Tax Rate, Field Level Security (FLS): Read/Edit for new fields on Tax Rate, Apex Classes: access to relevant apex classes |
 | Tax Calculation Standard User | Permission Set | Grants limited access to tax calculation. Object: Tax Rate, Field Level Security (FLS): Read Only for new fields on Tax Rate, Apex Classes: access to relevant apex classes |
 
-# Configuration
+## Configuration
 Have a custom metadata with name ‘'Configure Address for Tax Calculation’' to allow configure calculate tax based on different address
 | Field Name | Data Type | Note |
 | --- | --- | --- |
 | Tax Address | Picklist (Default to Billing Address)Shipping Address Billing Address | If billing address is selected, then tax calculation for quote will be based on billing address on quote tax calculation for order will be based on billing address on order tax calculation for invoice will be based on billing address on invoice line similar logic for shipping address
 
-# Automation on Quote & Order
-## * Find the corresponding Tax Rate
+## Automation on Quote & Order
+###  * Find the corresponding Tax Rate
 ![Process](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b12e54ec93383f3aca96a9c1f8ed29050124554e/screenshots/process.jpeg)
 
 1. Retrieve the tax rate where:
@@ -146,7 +147,7 @@ TaxCode,State,Expiration Date and Start Date can be blank on Tax Rate, here is t
 
 Note: Address is based on the metadata configuration
 
-# Automation on Tax Rate
+### Automation on Tax Rate
 * Auto populate country code and state code based on the selected country and state
 
 During tax rate creation or update, when country and state are updated, then update country code and state code. This is to support for the environment where address lookup feature on quote or or order is enabled or disabled. 
@@ -154,3 +155,25 @@ During tax rate creation or update, when country and state are updated, then upd
 * Validation
   *Country is required
   *Expiration Date cannot be earlier than Start Date
+
+# User Guide
+## Configure Address for Tax Calculation
+1. Go to Set up
+![Set Up](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/ee7e554977ba732a24d5b0425655400ad929dab5/screenshots/userguide-configurecustommetadata1.png)
+2. Search Custom Metadata Type
+![Search Custom Metadata Type](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/ee7e554977ba732a24d5b0425655400ad929dab5/screenshots/userguide-configurecustommetadata2.png)
+3. Click Custom Metadata Type
+![Click Custom Metadata Type](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/ee7e554977ba732a24d5b0425655400ad929dab5/screenshots/userguide-configurecustommetadata3.png)
+4. Click 'Configure Address for Tax Calculation'
+![Click Configure Address for Tax Calculation](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/ee7e554977ba732a24d5b0425655400ad929dab5/screenshots/userguide-configurecustommetadata4.png)
+Click Manage Configure Address for Tax Calculation button
+5. Click 'Manage Configure Address for Tax Calculation'
+![Click Manage Configure Address for Tax Calculation button](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/ee7e554977ba732a24d5b0425655400ad929dab5/screenshots/userguide-configurecustommetadata5.png)
+6. Click Edit
+![Click Edit](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/ee7e554977ba732a24d5b0425655400ad929dab5/screenshots/userguide-configurecustommetadata6.png)
+7. Modify the value in field 'Tax Address'
+![Modify the value in field Tax Address](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/ee7e554977ba732a24d5b0425655400ad929dab5/screenshots/userguide-configurecustommetadata7.png)
+
+## Configure Tax Rate
+Sample record 
+![Sample Tax Rate](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/d8c1e183dda05da173c096f640b259c92e81a49d/screenshots/sampletaxrate.png)
