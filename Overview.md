@@ -76,6 +76,12 @@ If you can't find 'MockTaxAdapter' apex class in the apex adapter lookup field, 
 Update default tax treatment and update status to active
 ![Activate Tax Policy](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/a155f22a498657cc9c1780db4fd9f78aa902ddaf/screenshots/activatetaxpolicy.png)
 
+## 3. Allow Modify Custom Metadata field value
+![Custom Metadata Tax Address](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/606f12fe9dec56dc7e2fd62b314b9a3e8ff5cf3b/screenshots/custommetadatataxaddress.png)
+If any user without system admin profile needs to change value of Tax Address field, need to create a custom permission set to enable system permission 'Customize Application'. 
+
+**Note**: This system permission will allow to modify all the fields in custom metadata created via managed package with 'Any user with the Customize Application permission’ enabled
+
 # New Object and Fields
 | Object Name | Field Name | Field API Name | Data Type | Help Text | Comments |
 | --- | --- | --- | --- | --- | --- |
