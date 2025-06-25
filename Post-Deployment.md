@@ -45,6 +45,8 @@ If you can't find 'MockTaxAdapter' apex class in the apex adapter lookup field, 
 2.6 Create a tax treatment per below details
 ![Tax Treatment](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b250af2be20b9d39f51952c302bd601583d9b9a3/screenshots/taxtreatment.png)
 
+Note: if Tax Code is blank on Tax Treatment, Tax Code needs to be blank on Tax Rate record as well, otherwise it will not be able to find any matched tax rate record.
+
 2.7 Update Tax Policy
 Update default tax treatment and update status to active
 ![Activate Tax Policy](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/a155f22a498657cc9c1780db4fd9f78aa902ddaf/screenshots/activatetaxpolicy.png)
