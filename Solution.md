@@ -1,5 +1,6 @@
 ## Tax Calculation Processes
 ![Tax Calculation Process](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/main/screenshots/taxcalculationprocess.jpeg)
+Click [here](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/main/screenshots/taxcalculationprocess.jpeg) to access the full picture of the above processes
 
 ## New Object and Fields
 | Object Name | Field Name | Field API Name | Data Type | Help Text | Comments |
