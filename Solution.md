@@ -1,6 +1,5 @@
 ## Tax Calculation Processes
-[https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/main/screenshots/taxcalculationprocess.jpeg](Tax Calculation Process)
-
+![Tax Calculation Process](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/main/screenshots/taxcalculationprocess.jpeg)
 
 ## New Object and Fields
 | Object Name | Field Name | Field API Name | Data Type | Help Text | Comments |
@@ -35,7 +34,6 @@ Have a custom metadata with name ‘'Configure Address for Tax Calculation’' t
 
 ## Automation on Quote & Order
 ###  * Find the corresponding Tax Rate
-![Process](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b12e54ec93383f3aca96a9c1f8ed29050124554e/screenshots/process.jpeg)
 
 1. Retrieve the tax rate where:
 
