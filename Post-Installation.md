@@ -1,21 +1,4 @@
-## 1. Setup context definition
-1.1 Check extended context definition for Sales Transaction
-
-1.2 Go to Mapping “QuoteEntitiesMapping“ to check if SalesTransactionItemTax is mapped with object QuoteItemTaxItem, if not, map to object first per below
-
-![Context Definition Mapping](https://github.com/TaxCalculationAccelerator/TaxCalculationAccelerator/blob/b250af2be20b9d39f51952c302bd601583d9b9a3/screenshots/contextdefinitionmapping.png)
-
-1.3 Map the attribute to fields per below
-
-| Attribute Name under node “SalesTransactionItemTax” | Fields Name on Object “QuoteItemTaxItem”|
-| --- | --- |
-| SalesTransactionItemTaxParent | QuoteteLineItemId |
-| SalesTransactionItemTaxName | Name |
-| SalesTranxItemTaxType | Type |
-| TaxEffectiveDate | TaxEffectiveDate |
-| SalesTranxItemTaxAmount | Amount |
-| SalesTranxItemTaxRate | Rate |
-| SalesTranxItemTaxDescription | Description |
+## 1. Verify that package has been successfully installed.  
  
 ## 2. Set up tax engine
 2.1 Create a mock named credential per below
